@@ -178,10 +178,10 @@ SalesOrderOutstandingDashboard.prototype.render_table = function(rows) {
 			<table class="table table-hover so-outstanding-table">
 				<thead>
 					<tr>
+						<th>Date</th>
 						<th>Sales Order</th>
 						<th>Customer</th>
 						<th>Project</th>
-						<th>Date</th>
 						<th class="text-right">Aging (Days)</th>
 						<th class="text-right">SO Amount</th>
 						<th class="text-right">Billed Amount</th>
@@ -192,10 +192,10 @@ SalesOrderOutstandingDashboard.prototype.render_table = function(rows) {
 				<tbody>
 					${rows.map((row) => `
 						<tr>
-							<td>${frappe.utils.escape_html(row.sales_order || '')}</td>
+							<td>${frappe.datetime.str_to_user(row.transaction_date || '')}</td>
+							<td>${this.render_sales_order_link(row.sales_order)}</td>
 							<td>${frappe.utils.escape_html(row.customer || '')}</td>
 							<td>${frappe.utils.escape_html(row.project || '')}</td>
-							<td>${frappe.datetime.str_to_user(row.transaction_date || '')}</td>
 							<td class="text-right">${row.aging_days || 0}</td>
 							<td class="text-right">${this.format_currency(row.so_amount)}</td>
 							<td class="text-right">${this.format_currency(row.billed_amount)}</td>
@@ -226,6 +226,15 @@ SalesOrderOutstandingDashboard.prototype.format_currency = function(value) {
 SalesOrderOutstandingDashboard.prototype.format_ratio = function(value) {
 	var ratio = flt(value) || 0;
 	return ratio.toFixed(1) + '%';
+};
+
+SalesOrderOutstandingDashboard.prototype.render_sales_order_link = function(sales_order) {
+	if (!sales_order) {
+		return '';
+	}
+	var url = frappe.utils.get_form_link('Sales Order', sales_order);
+	var label = frappe.utils.escape_html(sales_order);
+	return `<a href="${url}" class="so-outstanding-link">${label}</a>`;
 };
 
 function add_inline_css() {
@@ -335,6 +344,16 @@ function add_inline_css() {
 		.so-outstanding-table td:first-child {
 			font-weight: 600;
 			color: #0f172a;
+		}
+
+		.so-outstanding-link {
+			color: #1d4ed8;
+			text-decoration: none;
+			font-weight: 600;
+		}
+
+		.so-outstanding-link:hover {
+			text-decoration: underline;
 		}
 
 		.so-outstanding-pill {

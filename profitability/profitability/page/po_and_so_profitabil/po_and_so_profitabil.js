@@ -61,6 +61,13 @@ PoSoProfitabilityDashboard.prototype.setup_filters = function() {
 		options: 'Sales Order'
 	});
 
+	this.page.add_field({
+		fieldtype: 'Link',
+		label: 'Customer',
+		fieldname: 'customer',
+		options: 'Customer'
+	});
+
 	this.page.fields_dict.sales_order.get_query = () => {
 		var company = this.page.fields_dict.company.get_value();
 		if (!company) {
@@ -198,7 +205,8 @@ PoSoProfitabilityDashboard.prototype.get_filters = function() {
 		company: this.page.fields_dict.company.get_value(),
 		from_date: this.page.fields_dict.from_date.get_value(),
 		to_date: this.page.fields_dict.to_date.get_value(),
-		sales_order: this.page.fields_dict.sales_order.get_value()
+		sales_order: this.page.fields_dict.sales_order.get_value(),
+		customer: this.page.fields_dict.customer.get_value()
 	};
 };
 

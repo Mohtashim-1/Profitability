@@ -3,7 +3,7 @@ from frappe.utils import flt
 
 
 @frappe.whitelist()
-def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_order=None):
+def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_order=None, customer=None):
 	so_conditions = ["so.docstatus = 1"]
 	po_conditions = ["po.docstatus = 1", "poi.sales_order is not null"]
 	values = {}
@@ -17,6 +17,11 @@ def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_or
 		so_conditions.append("so.name = %(sales_order)s")
 		po_conditions.append("poi.sales_order = %(sales_order)s")
 		values["sales_order"] = sales_order
+
+	if customer:
+		so_conditions.append("so.customer = %(customer)s")
+		po_conditions.append("so.customer = %(customer)s")
+		values["customer"] = customer
 
 	if from_date and not sales_order:
 		so_conditions.append("so.transaction_date >= %(from_date)s")
@@ -55,6 +60,7 @@ def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_or
 			SUM(poi.base_net_amount) AS po_amount
 		FROM `tabPurchase Order Item` poi
 		INNER JOIN `tabPurchase Order` po ON po.name = poi.parent
+		LEFT JOIN `tabSales Order` so ON so.name = poi.sales_order
 		WHERE {po_condition_sql}
 		GROUP BY poi.sales_order
 		""",
@@ -102,6 +108,7 @@ def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_or
 		SELECT COUNT(DISTINCT po.name) AS po_count
 		FROM `tabPurchase Order Item` poi
 		INNER JOIN `tabPurchase Order` po ON po.name = poi.parent
+		LEFT JOIN `tabSales Order` so ON so.name = poi.sales_order
 		WHERE {po_condition_sql}
 		""",
 		values,
@@ -130,6 +137,7 @@ def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_or
 			SUM(poi.base_net_amount) AS po_amount
 		FROM `tabPurchase Order Item` poi
 		INNER JOIN `tabPurchase Order` po ON po.name = poi.parent
+		LEFT JOIN `tabSales Order` so ON so.name = poi.sales_order
 		WHERE {po_condition_sql}
 		GROUP BY month
 		ORDER BY month
@@ -165,6 +173,7 @@ def get_po_so_profitability(company=None, from_date=None, to_date=None, sales_or
 			SUM(poi.base_net_amount) AS po_amount
 		FROM `tabPurchase Order Item` poi
 		INNER JOIN `tabPurchase Order` po ON po.name = poi.parent
+		LEFT JOIN `tabSales Order` so ON so.name = poi.sales_order
 		WHERE {po_condition_sql}
 		GROUP BY po.supplier
 		ORDER BY po_amount DESC
