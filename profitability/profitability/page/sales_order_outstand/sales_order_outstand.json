@@ -1,0 +1,19 @@
+{
+ "content": null,
+ "creation": "2026-01-12 14:09:01.802400",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-01-12 14:09:01.802400",
+ "modified_by": "Administrator",
+ "module": "Profitability",
+ "name": "sales-order-outstand",
+ "owner": "Administrator",
+ "page_name": "sales-order-outstand",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Sales Order Outstanding"
+}
