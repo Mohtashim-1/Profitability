@@ -1,0 +1,24 @@
+{
+ "app": "profitability",
+ "creation": "2026-12-05 19:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "hammer",
+   "link_to": "Profitability (Custom)",
+   "link_type": "Sidebar",
+   "title": "Profitability (Custom)"
+  }
+ ],
+ "modified": "2026-12-05 19:30:00.000000",
+ "modified_by": "Administrator",
+ "mount_on": "erpnext",
+ "name": "profitability",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

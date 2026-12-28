@@ -242,3 +242,13 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+# Gross Profit % column on ERPNext's Profitability Analysis report.
+# "% of Income" columns on ERPNext's Profit and Loss Statement.
+before_request = [
+	"profitability.profitability_analysis_override.apply",
+	"profitability.pl_percent_override.apply",
+]
+before_job = [
+	"profitability.profitability_analysis_override.apply",
+	"profitability.pl_percent_override.apply",
+]
